@@ -17,27 +17,30 @@ return array (
   ),
   'site' => 
   array (
-    'site_name' => '免费短视频分享大全 - 大中国',
-    'site_url' => 'www.test.cn',
-    'site_wapurl' => 'wap.test.cn',
-    'site_keywords' => '短视频,搞笑视频,视频分享,免费视频,在线视频,预告片',
-    'site_description' => '提供最新最快的视频分享数据',
-    'site_icp' => 'icp123',
-    'site_qq' => '123456',
-    'site_email' => '123456@test.cn',
+    'site_name' => '妮妮TV免费视频分享大全',
+    'site_url' => 'www.xiaoyan.sbs',
+    'site_wapurl' => 'www.xiaoyan.sbs',
+    'site_keywords' => '妮妮TV、免费视频、短视频、搞笑视频、视频分享、在线视频、预告片、最新影视剧',
+    'site_description' => '妮妮TV提供最新最快的视频分享数据',
+    'site_icp' => '浙ICP备案05270602',
+    'site_qq' => '1587230396',
+    'site_email' => 'shanke5589@gmail.com',
     'install_dir' => '/',
     'site_logo' => 'static/images/logo.jpg',
     'site_waplogo' => 'static/images/logo.jpg',
-    'template_dir' => 'default',
+    'template_dir' => 'conch',
     'html_dir' => 'html',
+    'site_polyfill' => '0',
     'mob_status' => '0',
-    'mob_template_dir' => 'default',
+    'mob_template_dir' => 'conch',
     'mob_html_dir' => 'html',
     'site_tj' => '统计代码',
     'site_status' => '1',
     'site_close_tip' => '站点暂时关闭，请稍后访问',
+    'mainland_ip_limit' => '0',
     'ads_dir' => 'ads',
     'mob_ads_dir' => 'ads',
+    'new_version' => '0',
   ),
   'app' => 
   array (
@@ -49,31 +52,38 @@ return array (
     'cache_port' => '6379',
     'cache_username' => '',
     'cache_password' => '',
-    'cache_db' => '0',
     'cache_flag' => 'a6bcf9aa58',
     'cache_core' => '0',
     'cache_time' => '3600',
     'cache_page' => '0',
     'cache_time_page' => '3600',
     'compress' => '0',
+    'input_type' => '1',
+    'ajax_page' => '0',
+    'wall_filter' => '0',
+    'show' => '1',
+    'show_verify' => '0',
     'search' => '1',
+    'search_verify' => '0',
+    'search_len' => '',
     'search_timespan' => '3',
     'search_vod_rule' => 'vod_en|vod_sub',
     'search_art_rule' => 'art_en|art_sub',
-    'copyright_status' => '1',
+    'vod_search_optimise_cache_minutes' => 20160,
+    'copyright_status' => '0',
     'copyright_notice' => '该视频由于版权限制，暂不提供播放。',
     'browser_junmp' => '0',
     'page_404' => '404',
     'player_sort' => '1',
     'encrypt' => '0',
-    'search_hot' => '变形金刚,火影忍者,复仇者联盟,战狼,红海行动',
+    'search_hot' => '光&middot;渊,731,捕风追影,火影忍者,复仇者联盟',
     'art_extend_class' => '段子手,私房话,八卦精,爱生活,汽车迷,科技咖,美食家,辣妈帮',
     'vod_extend_class' => '爱情,动作,喜剧,战争,科幻,剧情,武侠,冒险,枪战,恐怖,微电影,其它',
     'vod_extend_state' => '正片,预告片,花絮',
     'vod_extend_version' => '高清版,剧场版,抢先版,OVA,TV,影院版',
     'vod_extend_area' => '大陆,香港,台湾,美国,韩国,日本,泰国,新加坡,马来西亚,印度,英国,法国,加拿大,西班牙,俄罗斯,其它',
     'vod_extend_lang' => '国语,英语,粤语,闽南语,韩语,日语,法语,德语,其它',
-    'vod_extend_year' => '2021,2020,2019,2018,2017,2016,2015,2014,2013,2012,2011,2010,2009,2008,2007,2006,2005,2004,2003,2002,2001,2000',
+    'vod_extend_year' => '2025,2024,2023,2022,2021,2020,2019,2018,2017,2016,2015,2014,2013,2012,2011,2010,2009,2008,2007,2006,2005,2004,2003,2002,2001,2000',
     'vod_extend_weekday' => '一,二,三,四,五,六,日',
     'actor_extend_area' => '大陆,香港,台湾,美国,韩国,日本,泰国,新加坡,马来西亚,印度,英国,法国,加拿大,西班牙,俄罗斯,其它',
     'filter_words' => 'www,http,com,net',
@@ -84,7 +94,7 @@ return array (
     'admin_login_verify' => '1',
     'editor' => 'Ueditor',
     'lang' => 'zh-cn',
-    'input_type' => '1',
+    'vod_search_optimise' => '',
   ),
   'user' => 
   array (
@@ -93,6 +103,8 @@ return array (
     'reg_status' => '1',
     'reg_phone_sms' => '0',
     'reg_email_sms' => '0',
+    'email_white_hosts' => '',
+    'email_black_hosts' => '',
     'reg_verify' => '0',
     'login_verify' => '0',
     'reg_points' => '10',
@@ -100,35 +112,35 @@ return array (
     'invite_reg_points' => '10',
     'invite_visit_points' => '1',
     'invite_visit_num' => '1',
-    'reward_status' => '1',
+    'reward_status' => '0',
     'reward_ratio' => '10',
     'reward_ratio_2' => '30',
     'reward_ratio_3' => '50',
-    'cash_status' => '1',
+    'cash_status' => '0',
     'cash_ratio' => '100',
     'cash_min' => '1',
-    'trysee' => '0',
-    'vod_points_type' => '1',
+    'trysee' => '1',
+    'vod_points_type' => '0',
     'art_points_type' => '1',
-    'portrait_status' => '1',
+    'portrait_status' => '0',
     'portrait_size' => '100x100',
     'filter_words' => 'admin,cao,sex,xxx',
   ),
   'gbook' => 
   array (
-    'status' => '1',
+    'status' => '0',
     'audit' => '0',
     'login' => '0',
-    'verify' => '1',
+    'verify' => '0',
     'pagesize' => '20',
     'timespan' => '3',
   ),
   'comment' => 
   array (
-    'status' => '1',
+    'status' => '0',
     'audit' => '0',
     'login' => '0',
-    'verify' => '1',
+    'verify' => '0',
     'pagesize' => '20',
     'timespan' => '3',
   ),
@@ -191,7 +203,7 @@ return array (
   'interface' => 
   array (
     'status' => 0,
-    'pass' => '2RK20D7UKAWWC5RV',
+    'pass' => 'K4DITI7I0ZNNRBNY',
     'vodtype' => '动作片=动作',
     'arttype' => '头条=头条',
     'actortype' => '',
@@ -199,8 +211,32 @@ return array (
   ),
   'pay' => 
   array (
-    'min' => '10',
-    'scale' => '1',
+    'notify_url' => 'https://www.xiaoyan.sbs/index.php/payment/notify.html',
+    'min' => '2',
+    'scale' => '4',
+    'packages' => 
+    array (
+      'day' => 
+      array (
+        'price' => '2.5',
+        'points' => '10',
+      ),
+      'week' => 
+      array (
+        'price' => '8',
+        'points' => '70',
+      ),
+      'month' => 
+      array (
+        'price' => '15',
+        'points' => '300',
+      ),
+      'year' => 
+      array (
+        'price' => '59',
+        'points' => '3600',
+      ),
+    ),
     'card' => 
     array (
       'url' => '',
@@ -213,16 +249,10 @@ return array (
     ),
     'codepay' => 
     array (
-      'appid' => '40625',
-      'appkey' => '',
-      'type' => '1,2',
+      'appid' => '1000',
+      'appkey' => 'd284e94f3961d6358ba60d36288b2980',
+      'type' => '1,3',
       'act' => '0',
-    ),
-    'weixin' => 
-    array (
-      'appid' => '222',
-      'mchid' => '',
-      'appkey' => '',
     ),
     'zhapay' => 
     array (
@@ -230,6 +260,18 @@ return array (
       'appkey' => '',
       'type' => '1,2',
       'act' => '2',
+    ),
+    'epay' => 
+    array (
+      'api_url' => 'https://pay.xiaoyan5589.cloudns.ch/',
+      'appid' => '1002',
+      'appkey' => '0d040X9dP2X4xWrz40PAH4Z0IP2t2p24',
+    ),
+    'weixin' => 
+    array (
+      'appid' => '222',
+      'mchid' => '',
+      'appkey' => '',
     ),
   ),
   'collect' => 
@@ -249,12 +291,13 @@ return array (
       'psernd' => '0',
       'psesyn' => '0',
       'urlrole' => '0',
-      'inrule' => ',f,g',
+      'inrule' => ',a,f,g',
       'uprule' => ',a',
       'filter' => '色戒,色即是空',
       'namewords' => '第1季=第一季#第2季=第二季#第3季=第三季#第4季=第四季',
       'thesaurus' => ' =',
       'words' => 'aaa#bbb#ccc#ddd#eee',
+      'inrule_first_change' => true,
     ),
     'art' => 
     array (
@@ -343,8 +386,9 @@ return array (
   array (
     'vod' => 
     array (
-      'status' => 0,
+      'status' => '1',
       'charge' => '0',
+      'detail_inc_hits' => '0',
       'pagesize' => '20',
       'imgurl' => 'http://img.test.com/',
       'typefilter' => '',
@@ -355,7 +399,7 @@ return array (
     ),
     'art' => 
     array (
-      'status' => 0,
+      'status' => '0',
       'charge' => '0',
       'pagesize' => '20',
       'imgurl' => '',
@@ -386,7 +430,7 @@ return array (
       'cachetime' => '',
       'auth' => '',
     ),
-    'website' =>
+    'website' => 
     array (
       'status' => '0',
       'charge' => '0',
@@ -397,17 +441,14 @@ return array (
       'cachetime' => '',
       'auth' => '',
     ),
-  'publicapi' =>
-      array (
-          'status' => '0',
-          'charge' => '0',
-          'pagesize' => '20',
-          'imgurl' => '',
-          'typefilter' => '',
-          'datafilter' => '',
-          'cachetime' => '',
-          'auth' => '',
-      ),
+    'manga' => 
+    array (
+      'auth' => '',
+    ),
+    'publicapi' => 
+    array (
+      'auth' => '',
+    ),
   ),
   'connect' => 
   array (
@@ -426,7 +467,7 @@ return array (
   ),
   'weixin' => 
   array (
-    'status' => '1',
+    'status' => '0',
     'duijie' => 'wx.test.com',
     'sousuo' => 'wx.test.com',
     'token' => 'qweqwe',
@@ -588,7 +629,7 @@ plotdetail/<id>   => plot/detail',
     'heightpop' => '600',
     'second' => '5',
     'prestrain' => '//union.maccms.la/html/prestrain.html',
-    'buffer' => '//union.maccms.la/html/buffer.html',
+    'buffer' => '//union.maccms.la/html/loading.html',
     'parse' => '',
     'autofull' => '0',
     'showtop' => '1',
@@ -621,9 +662,9 @@ plotdetail/<id>   => plot/detail',
   array (
     'vod' => 
     array (
-      'name' => '视频首页',
+      'name' => '妮妮TV视频首页',
       'key' => '短视频,搞笑视频,视频分享,免费视频,在线视频,预告片',
-      'des' => '提供最新最快的视频分享数据',
+      'des' => '妮妮TV提供最新最快的视频分享数据',
     ),
     'art' => 
     array (
@@ -648,6 +689,12 @@ plotdetail/<id>   => plot/detail',
       'name' => '剧情首页',
       'key' => '剧情连载,剧情更新,剧情前瞻,剧情完结',
       'des' => '提供最新的剧情信息',
+    ),
+    'website' => 
+    array (
+      'name' => '妮妮TV网址首页',
+      'key' => '妮妮TV为您带来精彩生活',
+      'des' => '妮妮TV提供最新最快的视频分享来源',
     ),
   ),
   'urlsend' => 

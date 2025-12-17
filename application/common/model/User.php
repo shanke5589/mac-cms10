@@ -22,6 +22,57 @@ class User extends Base
     public $_guest_group = 1;
     public $_def_group = 2;
 
+    // VIP term mapping helper: ranks for comparison
+    protected $vipTermRank = [
+        'day' => 1,
+        'week' => 2,
+        'month' => 3,
+        'year' => 4,
+    ];
+
+    protected function getVipRank($long)
+    {
+        return isset($this->vipTermRank[$long]) ? $this->vipTermRank[$long] : 0;
+    }
+
+    // Determine current VIP term for a user
+    // Returns one of '', 'day', 'week', 'month', 'year'
+    public function getCurrentVipLong($userInfo)
+    {
+        try {
+            if (empty($userInfo) || !isset($userInfo['group_id'])) {
+                return '';
+            }
+            // If expired, no type
+            if (intval($userInfo['user_end_time']) <= time()) {
+                return '';
+            }
+            // Try to read last plog upgrade record
+            $last = \think\Db::name('Plog')
+                ->where(['user_id' => intval($userInfo['user_id']), 'plog_type' => 7])
+                ->order('plog_time desc')
+                ->find();
+            if ($last && !empty($last['plog_remarks'])) {
+                $remark = strtolower($last['plog_remarks']);
+                foreach (['day','week','month','year'] as $k) {
+                    if (strpos($remark, $k) !== false) {
+                        return $k;
+                    }
+                }
+            }
+            // Fallback: derive from remaining seconds
+            $remain = intval($userInfo['user_end_time']) - time();
+            if ($remain <= 0) { return ''; }
+            if ($remain >= 86400*365) { return 'year'; }
+            if ($remain >= 86400*30) { return 'month'; }
+            if ($remain >= 86400*7) { return 'week'; }
+            return 'day';
+        } catch(\Exception $e) {
+            return '';
+        }
+    }
+
+
     public function countData($where)
     {
         $total = $this->where($where)->count();
@@ -52,11 +103,10 @@ class User extends Base
         //用户组
         $group_list = model('Group')->getCache('group_list');
         $group_ids = explode(',', $info['group_id']);
-        $info['group'] = $group_list[$group_ids[0]];
-        $info['groups'] = [];
+        $info['group'] = [];
         foreach($group_ids as $gid){
             if(isset($group_list[$gid])){
-                $info['groups'][] = $group_list[$gid];
+                $info['group'][] = $group_list[$gid];
             }
         }
 
@@ -370,8 +420,7 @@ class User extends Base
             return ['code' => 1003, 'msg' => lang('model/user/not_found')];
         }
 
-        $login_group_ids = explode(',', $row['group_id']);
-        if(max($login_group_ids) > 2 &&  $row['user_end_time'] < time()) {
+        if($row['group_id'] > 2 &&  $row['user_end_time'] < time()) {
             $row['group_id'] = 2;
             $update['group_id'] = 2;
         }
@@ -401,8 +450,21 @@ class User extends Base
 
         cookie('user_id', $row['user_id'],['expire'=>2592000] );
         cookie('user_name', $row['user_name'],['expire'=>2592000] );
-        cookie('group_id', $group[0]['group_id'],['expire'=>2592000] );
-        cookie('group_name', $group[0]['group_name'],['expire'=>2592000] );
+        // Choose highest effective group for cookie display (prefer VIP groups > 2)
+        $selected_group_id = 1;
+        foreach($group_ids as $gid){
+            if(isset($group_list[$gid]) && intval($gid) > $selected_group_id){
+                $selected_group_id = intval($gid);
+            }
+        }
+        $selected_group = isset($group_list[$selected_group_id]) ? $group_list[$selected_group_id] : $group[0];
+        cookie('group_id', $selected_group['group_id'],['expire'=>2592000] );
+        cookie('group_name', $selected_group['group_name'],['expire'=>2592000] );
+        // set vip_long cookie for header popup display
+        $vipLong = $this->getCurrentVipLong($row);
+        cookie('vip_long', $vipLong, ['expire'=>2592000]);
+        // also assign to $GLOBALS['user'] for template use
+        $GLOBALS['user']['vip_long'] = $vipLong;
         cookie('user_check', md5($random . '-' .$row['user_name'] . '-' . $row['user_id'] .'-' ),['expire'=>2592000] );
         cookie('user_portrait', mac_get_user_portrait($row['user_id']),['expire'=>2592000] );
 
@@ -466,34 +528,15 @@ class User extends Base
 
         $group_list = model('Group')->getCache('group_list');
         $group_ids = explode(',', $info['group_id']);
-        $user_groups = [];
-        $user_group_types = [];
+        $info['group'] = [];
         foreach($group_ids as $gid){
             if(isset($group_list[$gid])){
-                $user_groups[] = $group_list[$gid];
-                if (!empty($group_list[$gid]['group_type'])) {
-                    $user_group_types = array_merge($user_group_types, explode(',', $group_list[$gid]['group_type']));
-                }
+                $info['group'][] = $group_list[$gid];
             }
-        }
-
-        if (!empty($user_groups)) {
-            $info['group'] = $user_groups[0];
-            $info['group']['group_type'] = implode(',', array_unique(array_filter($user_group_types)));
-            $info['groups'] = $user_groups;
-
-            $all_names = [];
-            foreach($user_groups as $g){
-                $all_names[] = $g['group_name'];
-            }
-            $info['group']['group_name'] = implode(',', $all_names);
-
-        } else {
-            $info['group'] = $group_list[1];
         }
 
         //会员截止日期
-        if (max($group_ids) > 2 && $info['user_end_time'] < time()) {
+        if ($info['group_id'] > 2 && $info['user_end_time'] < time()) {
             //用户组
             $info['group'] = $group_list[2];
 
@@ -505,10 +548,10 @@ class User extends Base
                 return ['code' => 1004, 'msg' => lang('model/user/update_expire_err')];
             }
 
-            $info['group_id'] = 2;
-            $info['groups'] = [$group_list[2]];
             cookie('group_id', $info['group']['group_id'], ['expire'=>2592000] );
             cookie('group_name', $info['group']['group_name'],['expire'=>2592000] );
+            cookie('vip_long', '', ['expire'=>2592000]);
+            $GLOBALS['user']['vip_long'] = '';
         }
 
 
@@ -610,6 +653,21 @@ class User extends Base
             return ['code'=>1004,'msg'=>lang('model/user/group_is_close')];
         }
 
+        // Enforce upgrade path rules: shorter -> longer allowed; longer -> shorter forbidden
+        // And: cannot repurchase the same period while current VIP is still active
+        $currentLong = $this->getCurrentVipLong($GLOBALS['user']);
+        // Same-period repurchase is forbidden while current VIP is active
+        if (!empty($currentLong) && $currentLong === $long) {
+            return ['code'=>1007,'msg'=>'当前VIP周期为【'.$currentLong.'】未到期，同周期不可重复购买'];
+        }
+        if (!empty($currentLong)) {
+            $currRank = $this->getVipRank($currentLong);
+            $targetRank = $this->getVipRank($long);
+            if ($currRank > 0 && $targetRank > 0 && $targetRank < $currRank) {
+                return ['code'=>1006,'msg'=>'当前VIP周期为【'.$currentLong.'】，不能升级到更短周期【'.$long.'】'];
+            }
+        }
+
         $point = $group_info['group_points_'.$long];
         if($GLOBALS['user']['user_points'] < $point){
             return ['code'=>1005,'msg'=>lang('model/user/potins_not_enough')];
@@ -623,11 +681,14 @@ class User extends Base
 
         $where = [];
         $where['user_id'] = $GLOBALS['user']['user_id'];
-        
+        $old_group_ids = explode(',', $GLOBALS['user']['group_id']);
+        if(!in_array($group_id, $old_group_ids)){
+            $old_group_ids[] = $group_id;
+        }
         $data = [];
         $data['user_points'] = $GLOBALS['user']['user_points'] - $point;
         $data['user_end_time'] = $end_time;
-        $data['group_id'] = $group_id;
+        $data['group_id'] = implode(',', array_unique($old_group_ids));
 
         $res = $this->where($where)->update($data);
         if($res===false){
@@ -639,6 +700,7 @@ class User extends Base
         $data['user_id'] = $GLOBALS['user']['user_id'];
         $data['plog_type'] = 7;
         $data['plog_points'] = $point;
+        $data['plog_remarks'] = 'upgrade:'.$long; // record term
         model('Plog')->saveData($data);
         //分销日志
         $this->reward($point);
@@ -648,7 +710,6 @@ class User extends Base
 
         return ['code'=>1,'msg'=>lang('model/user/update_group_ok')];
     }
-
     public function check_msg($param)
     {
         $param['to'] = htmlspecialchars(urldecode(trim($param['to'])));

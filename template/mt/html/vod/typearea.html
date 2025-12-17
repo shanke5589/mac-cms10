@@ -1,0 +1,87 @@
+  {if condition="$mtpc['mtcms']['yemian']['typeid'] eq 1"}
+    <div class="default_container">
+  <div class="typetag">
+   <div class="swiper-container1">
+        <div class="swiper-wrapper">
+                 <a href="{:mac_url_type($obj,[],'show')}" class="item swiper-slide"><span>{$obj.type_name}片库</span></a>
+               {maccms:foreach name=":explode(',',$obj.type_extend.area)" id="vo" key="key"}
+                <a href="{:mac_url_type($obj,['area'=>$vo],'show')}" class="item swiper-slide"><span>{$vo}{$obj.type_name}</span></a>
+               {/maccms:foreach}
+            </div>
+    </div>
+  </div>  
+  </div>   
+   {/if}
+
+    {if condition="$mtpc['mtcms']['yemian']['typeupdate'] eq 1"}
+   <div class="rb rb_horizontal">
+        <div class="default_container">
+            <div class="rb_wrap">
+                <div class="rb_top">
+                    <div class="rb_top_left">
+                        <div class="rb_title">最近更新</div>
+                    </div>
+                </div>
+                <div class="rb_wrap_list active">
+                	{maccms:vod num="'.$mtpc['mtcms']['yemian']['typeupdatenum'].'" type="current"  order="desc" by="time" year="'.$mtpc['mtcms']['yemian']['typeupdateyear'].'"}
+	                {include file="module/vod_list"}
+	              {/maccms:vod}
+                </div>
+            </div>
+        </div>
+    </div>
+  {/if}   
+
+
+
+{maccms:foreach name=":explode(',',$obj.type_extend.area)" id="vo" key="key"}
+       <div class="rb rb_horizontal">
+        <div class="default_container">
+            <div class="rb_wrap">
+                <div class="rb_top">
+                      <div class="rb_top_left">
+                        <div class="rb_title">{$vo}{$obj.type_name}</div>
+                        {if condition="$mtpc['mtcms']['yemian']['typemore'] eq 1"}
+                        <div class="rb_split"></div>
+                        <div class="rb_type">
+                            <div class="rb_list">
+                                <div class="rb_item">
+                                   <a href="{:mac_url_type($obj,['area'=>$vo],'show')}">更多</a>
+                                </div>
+                            </div>
+                        </div>
+                        {/if}
+                    </div>
+                </div>
+                <div class="rb_wrap_list active">
+                 {php}
+$map_area = [
+  '日韩'   => '日韩,韩国,日本',
+  '港台'   => '港台,香港,台湾,中国香港,中国台湾,中国港澳台,港澳台',
+  '欧美'   => '欧美,美国,英国,法国,德国,印度,俄罗斯,澳大利亚,加拿大',
+  '内地'   => '内地,大陆,中国大陆,中国内地,中国',
+  '大陆'   => '大陆,内地,中国大陆,中国内地,中国',
+  '香港'   => '香港,中国香港,港台',
+  '台湾'   => '台湾,中国台湾,港台',
+  '日本'   => '日本,日韩',
+  '韩国'   => '韩国,日韩',
+  '美国'   => '美国,欧美',
+  '英国'   => '英国,欧美',
+  '法国'   => '法国,欧美',
+  '德国'   => '德国,欧美',
+  '印度'   => '印度,欧美',
+  '俄罗斯' => '俄罗斯,欧美',
+  '澳大利亚' => '澳大利亚,欧美',
+  '加拿大' => '加拿大,欧美',
+  '港澳台' => '港澳台,港台',
+];
+$qarea = isset($map_area[$vo]) ? $map_area[$vo] : $vo;
+{/php}
+{maccms:vod  type="current" area="'.$qarea.'"  num="'.$mtpc['mtcms']['yemian']['typenum'].'"  order="'.$mtpc['mtcms']['yemian']['typeorder'].'" by="'.$mtpc['mtcms']['yemian']['typeby'].'" year="'.$mtpc['mtcms']['yemian']['typeyear'].'"}
+	                {include file="module/vod_list"}
+	              {/maccms:vod}
+                </div>
+            </div>
+        </div>
+    </div>
+{/maccms:foreach}

@@ -2,10 +2,11 @@
 return array (
   'http' => 
   array (
-    'status' => '1',
+    'status' => '0',
     'from' => 'http',
     'show' => 'http下载',
     'des' => 'des提示信息',
+    'target' => '_self',
     'ps' => '0',
     'parse' => '',
     'sort' => '90',
@@ -14,7 +15,7 @@ return array (
   ),
   'xunlei' => 
   array (
-    'status' => '1',
+    'status' => '0',
     'from' => 'xunlei',
     'show' => 'xunlei下载',
     'des' => 'des提示信息',

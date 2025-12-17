@@ -23,24 +23,73 @@
                     <div class="layui-form-item">
                         <label class="layui-form-label">{:lang('admin/system/configpay/notify')}：</label>
                         <div class="layui-input-inline w400">
-                            <input type="text" readonly="readonly" value="{$http_type}{$config['site']['site_url']}/index.php/payment/notify.html" class="layui-input">
+                            <input type="text" name="pay[notify_url]" value="{$config['pay']['notify_url']|default=''}" placeholder="{$http_type}{$config['site']['site_url']}/index.php/payment/notify.html" class="layui-input">
                         </div>
                         <div class="layui-form-mid layui-word-aux">{:lang('admin/system/configpay/notify_tip')}</div>
                     </div>
                     <div class="layui-form-item">
                         <label class="layui-form-label">{:lang('admin/system/configpay/min')}：</label>
                         <div class="layui-input-inline w400">
-                            <input type="text" name="pay[min]" placeholder="" value="{$config['pay']['min']}" class="layui-input">
+                            <input type="number" min="0" step="1" name="pay[min]" placeholder="" value="{$config['pay']['min']}" class="layui-input">
                         </div>
                         <div class="layui-form-mid layui-word-aux">{:lang('admin/system/configpay/min_tip')}</div>
                     </div>
                     <div class="layui-form-item">
                         <label class="layui-form-label">{:lang('admin/system/configpay/scale')}：</label>
                         <div class="layui-input-inline w400">
-                            <input type="text" name="pay[scale]" placeholder="" value="{$config['pay']['scale']}" class="layui-input">
+                            <input type="number" min="0" step="1" name="pay[scale]" placeholder="" value="{$config['pay']['scale']}" class="layui-input">
                         </div>
                         <div class="layui-form-mid layui-word-aux">{:lang('admin/system/configpay/scale_tip')}</div>
                     </div>
+
+                    <fieldset class="layui-elem-field layui-field-title" style="margin-top: 30px;">
+                        <legend>套餐配置（包天/包周/包月/包年）</legend>
+                    </fieldset>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">包天金额：</label>
+                        <div class="layui-input-inline w200">
+                            <input type="number" min="0" step="0.01" name="pay[packages][day][price]" value="{$config['pay']['packages']['day']['price']|default=''}" class="layui-input" placeholder="金额">
+                        </div>
+                        <label class="layui-form-label">包天积分：</label>
+                        <div class="layui-input-inline w200">
+                            <input type="number" min="0" step="1" name="pay[packages][day][points]" value="{$config['pay']['packages']['day']['points']|default=''}" class="layui-input" placeholder="积分">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">包周金额：</label>
+                        <div class="layui-input-inline w200">
+                            <input type="number" min="0" step="0.01" name="pay[packages][week][price]" value="{$config['pay']['packages']['week']['price']|default=''}" class="layui-input" placeholder="金额">
+                        </div>
+                        <label class="layui-form-label">包周积分：</label>
+                        <div class="layui-input-inline w200">
+                            <input type="number" min="0" step="1" name="pay[packages][week][points]" value="{$config['pay']['packages']['week']['points']|default=''}" class="layui-input" placeholder="积分">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">包月金额：</label>
+                        <div class="layui-input-inline w200">
+                            <input type="number" min="0" step="0.01" name="pay[packages][month][price]" value="{$config['pay']['packages']['month']['price']|default=''}" class="layui-input" placeholder="金额">
+                        </div>
+                        <label class="layui-form-label">包月积分：</label>
+                        <div class="layui-input-inline w200">
+                            <input type="number" min="0" step="1" name="pay[packages][month][points]" value="{$config['pay']['packages']['month']['points']|default=''}" class="layui-input" placeholder="积分">
+                        </div>
+                    </div>
+
+                    <div class="layui-form-item">
+                        <label class="layui-form-label">包年金额：</label>
+                        <div class="layui-input-inline w200">
+                            <input type="number" min="0" step="0.01" name="pay[packages][year][price]" value="{$config['pay']['packages']['year']['price']|default=''}" class="layui-input" placeholder="金额">
+                        </div>
+                        <label class="layui-form-label">包年积分：</label>
+                        <div class="layui-input-inline w200">
+                            <input type="number" min="0" step="1" name="pay[packages][year][points]" value="{$config['pay']['packages']['year']['points']|default=''}" class="layui-input" placeholder="积分">
+                        </div>
+                    </div>
+
                 </div>
 
                 <div class="layui-tab-item ">

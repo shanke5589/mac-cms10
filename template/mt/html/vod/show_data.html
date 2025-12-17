@@ -1,0 +1,40 @@
+<div class="default_container">
+    <div class="shouwlist_back"><a class="shouwlist_back_content"  href="javascript:MAC.GoBack();"><i class="fa">&#xe716;</i>返回</a></div>
+</div>
+       {include file="vod/screen"}
+
+       <div class="rb rb_horizontal">
+        <div class="default_container">
+            <div class="rb_wrap">
+                <div class="rb_wrap_list active">
+                 {php}
+$map_area = [
+  '日韩'   => '日韩,韩国,日本',
+  '港台'   => '港台,香港,台湾,中国香港,中国台湾,中国港澳台,港澳台',
+  '欧美'   => '欧美,美国,英国,法国,德国,印度,俄罗斯,澳大利亚,加拿大',
+  '内地'   => '内地,大陆,中国大陆,中国内地,中国',
+  '大陆'   => '大陆,内地,中国大陆,中国内地,中国',
+  '香港'   => '香港,中国香港,港台',
+  '台湾'   => '台湾,中国台湾,港台',
+  '日本'   => '日本,日韩',
+  '韩国'   => '韩国,日韩',
+  '美国'   => '美国,欧美',
+  '英国'   => '英国,欧美',
+  '法国'   => '法国,欧美',
+  '德国'   => '德国,欧美',
+  '印度'   => '印度,欧美',
+  '俄罗斯' => '俄罗斯,欧美',
+  '澳大利亚' => '澳大利亚,欧美',
+  '加拿大' => '加拿大,欧美',
+  '港澳台' => '港澳台,港台',
+];
+$qarea = isset($param['area']) && isset($map_area[$param['area']]) ? $map_area[$param['area']] : (isset($param['area']) ? $param['area'] : '');
+{/php}
+{maccms:vod num="'.$mtpc['mtcms']['yemian']['shownum'].'" paging="yes" pageurl="vod/show" area="'.$qarea.'" year="'.$mtpc['mtcms']['yemian']['showyear'].'" type="current" by="'.$mtpc['mtcms']['yemian']['showtime'].'" order="'.$mtpc['mtcms']['yemian']['showorder'].'" by="'.$mtpc['mtcms']['yemian']['showby'].'"}
+	                {include file="module/vod_list"}
+	              {/maccms:vod}
+                </div>
+            </div>
+              {include file="public/page"}
+        </div>
+    </div>

@@ -1,0 +1,9 @@
+<div class="mt-link default_container">
+    <h2 class="index-title">{$mtpc.mtcms.home.indexlinktxt}</h2>
+    <div class="flex wrap link">
+        {maccms:link order="desc" by="sort" type="all"  num="'.$mtpc['mtcms']['home']['indexlinknum'].'"}
+        <a href="{$vo.link_url}" title="{$vo.link_name}" target="_blank">{$vo.link_name}</a>
+        {/maccms:link}
+    </div>
+</div>
+
